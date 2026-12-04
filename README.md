@@ -12,6 +12,53 @@ Customers order over chat, at any hour and in mixed languages. Someone has to re
 
 The app has two sides: a **company workspace** for each business, and a **platform console** for whoever runs Kirigami.
 
+# AI and automation
+
+## From message to order
+
+```mermaid
+flowchart LR
+    A[Customer message] --> B[Saved and queued]
+    B --> C[AI reads it with company facts, catalog and customer history]
+    C --> D[Server checks each action and works out prices]
+    D --> E[Reply sent]
+    E --> F[Team sees it in the inbox]
+```
+
+## What the AI is designed to do
+
+- **Understand the customer:** Arabic, Arabizi, English and French, including voice notes through transcription.
+- **Answer questions** about products, delivery, payment, hours and policies from the company's published information, and offer to ask the team when it isn't sure.
+- **Take an order:** settle product, quantity, delivery or pickup and address, send a summary, and place it only after the customer says yes.
+- **Remember the customer:** saved addresses, usual items and open orders.
+- **Stay on topic:** it politely declines requests unrelated to the business.
+
+## What the AI cannot do
+
+The model suggests actions; the server decides whether to allow them.
+
+- It cannot set or change a price. Prices and delivery fees are calculated by the server.
+- It cannot see another company's data or other customers' prices.
+- It cannot manage users or accept payments.
+- Practice chats cannot message real customers or create real orders.
+
+## What is automated
+
+| Task | How it works |
+|---|---|
+| Incoming messages | Saved first, then processed in the background, so a restart does not lose them |
+| Replies | Queued for sending; an uncertain send is not blindly repeated |
+| Orders | Details and prices are checked again before an order is placed |
+| Human takeover | When a person replies, the assistant pauses until someone resumes it |
+| Alerts | Chats and orders that need a person are flagged for review |
+| Catalog import | Reads a file or website and proposes products for a person to approve |
+
+## Models and testing
+
+An administrator chooses the model, through Gemini or OpenRouter, and voice notes use ElevenLabs.
+
+**Not yet tested with real AI models or live messaging accounts.** The local demo uses a scripted stand-in, so the conversations in these screenshots are not AI output.
+
 # Company workspace
 
 ## Overview
@@ -30,7 +77,7 @@ WhatsApp, Instagram, Messenger, Telegram and SMS in one list. Beside each chat a
 
 ![Order list with status, channel, payment and total](screenshots/orders.jpg)
 
-Each order moves from draft to awaiting the customer, confirmed, preparing, out for delivery and completed. The customer's confirmation and the staff's acceptance are separate steps.
+Each order moves from draft to awaiting the customer, confirmed, preparing, out for delivery and completed. The customer's own yes places the order on the team's list, after the server has checked the details and prices.
 
 ## Catalog
 
@@ -68,7 +115,6 @@ A record of sign-ins, changes and administrative actions, newest first.
 
 ## Also designed to include
 
-- Understanding Arabic, Arabizi, English and French, in text and voice notes
 - Service requests such as balance checks
 - Broadcasts and team access
 - Separate data for each company
