@@ -2,9 +2,7 @@
 
 **Software that answers a business's customers on their messaging apps and prepares their orders.** It is made for Lebanese shops, wholesalers and distributors.
 
-**Status:** in development. It runs locally and is not deployed to production. The code is private.
 
-> Every screenshot below comes from the local demo: made-up companies and customers, seeded data and simulated channels. No real messages are sent, and the figures are not business results.
 
 ## The problem
 
