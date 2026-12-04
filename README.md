@@ -55,7 +55,6 @@ The model suggests actions; the server decides whether to allow them.
 
 An administrator chooses the model, through Gemini or OpenRouter, and voice notes use ElevenLabs.
 
-**Not yet tested with real AI models or live messaging accounts.** The local demo uses a scripted stand-in, so the conversations in these screenshots are not AI output.
 
 # Company workspace
 
